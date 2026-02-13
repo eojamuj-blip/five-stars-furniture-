@@ -1,0 +1,1398 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five Stars Furnitures | Glamor in Décor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark-black: #050505;
+            --gold: #d4af37;
+            --gold-neon: #ffd700;
+            --gold-dark: #b8860b;
+            --gold-light: #f5e7a1;
+            --gray: #222;
+            --light-gray: #333;
+            --transition: all 0.4s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--black);
+            color: #e0e0e0;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        /* Neon glow animation for headings */
+        @keyframes neonGlow {
+            0% { text-shadow: 0 0 5px var(--gold-neon), 0 0 10px var(--gold-neon); }
+            50% { text-shadow: 0 0 10px var(--gold-neon), 0 0 20px var(--gold-neon), 0 0 30px var(--gold-neon); }
+            100% { text-shadow: 0 0 5px var(--gold-neon), 0 0 10px var(--gold-neon); }
+        }
+        
+        /* Header/Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(rgba(10, 10, 10, 0.85), rgba(5, 5, 5, 0.95)), url('https://images.unsplash.com/photo-1513519085371-2e51f15e8a5a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.08) 0%, rgba(10, 10, 10, 0) 40%), 
+                        radial-gradient(circle at 70% 70%, rgba(212, 175, 55, 0.12) 0%, rgba(10, 10, 10, 0) 45%);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 8rem;
+            color: var(--gold-neon);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            animation: neonGlow 2s ease-in-out infinite alternate;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+        
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 4px;
+            background: var(--gold);
+            box-shadow: 0 0 15px var(--gold-neon);
+            border-radius: 2px;
+        }
+        
+        .hero p {
+            font-size: 2.5rem;
+            color: var(--gold-light);
+            margin: 2.5rem 0 3rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .search-container {
+            position: relative;
+            z-index: 2;
+            margin-top: 1.5rem;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .search-container input {
+            width: 100%;
+            padding: 16px 25px;
+            border: 2px solid var(--gold);
+            background-color: var(--dark-black);
+            color: var(--gold-light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .search-container input::placeholder {
+            color: #aaa;
+            opacity: 0.8;
+        }
+        
+        .search-container input:focus {
+            outline: none;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+            border-color: var(--gold-neon);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 6rem 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            color: var(--gold-neon);
+            margin-bottom: 3rem;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 2px;
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold-neon);
+        }
+        
+        /* Category Tabs Navigation */
+        .categories-section {
+            background-color: var(--dark-black);
+            padding: 5rem 2rem 3rem;
+        }
+        
+        .tabs-container {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+        
+        .category-tabs {
+            display: inline-flex;
+            background: rgba(30, 30, 30, 0.9);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            padding: 8px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+        
+        .tab-btn {
+            padding: 14px 40px;
+            background: transparent;
+            border: none;
+            color: var(--gold-light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 45px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+        
+        .tab-btn:hover {
+            color: var(--gold-neon);
+        }
+        
+        .tab-btn.active {
+            background: var(--gold);
+            color: var(--dark-black);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .tab-btn:not(.active):hover {
+            background: rgba(212, 175, 55, 0.15);
+        }
+        
+        /* Category Content */
+        .category-content {
+            display: none;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .category-content.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+        
+        .category-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(20, 20, 20, 0.7);
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            margin-top: 2rem;
+        }
+        
+        .category-name {
+            font-size: 3rem;
+            color: var(--gold-neon);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .category-description {
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            background: var(--gray);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold-neon);
+        }
+        
+        .product-img-container {
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 20px;
+            color: white;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-info {
+            padding: 1.8rem;
+            text-align: center;
+        }
+        
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            margin: 0.5rem 0;
+            font-style: italic;
+        }
+        
+        .product-price {
+            color: var(--gold-neon);
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin-top: 0.8rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* No Results Message */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: none;
+            grid-column: 1 / -1;
+        }
+        
+        .no-results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .no-results i {
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .no-results p {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--dark-black);
+            text-align: center;
+        }
+        
+        .contact-info {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(20, 20, 20, 0.85);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+            margin-top: 2rem;
+        }
+        
+        .phone-number {
+            display: inline-block;
+            font-size: 2.8rem;
+            color: var(--gold-neon);
+            text-decoration: none;
+            margin: 1.5rem 0;
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+            padding: 10px 25px;
+            border-radius: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid var(--gold);
+            transition: var(--transition);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .phone-number:hover {
+            background: rgba(212, 175, 55, 0.25);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+        }
+        
+        .phone-number i {
+            margin-right: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .call-button {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark-black);
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 15px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 1.5rem;
+            transition: var(--transition);
+            border: 2px solid var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .call-button:hover {
+            background: transparent;
+            color: var(--gold-neon);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--dark-black);
+        }
+        
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .review-card {
+            background: rgba(30, 30, 30, 0.9);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+        
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 6rem;
+            color: rgba(212, 175, 55, 0.15);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .customer-name {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            margin-right: 15px;
+        }
+        
+        .rating {
+            color: var(--gold-neon);
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+        
+        .review-text {
+            margin-top: 1rem;
+            font-style: italic;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Map Section */
+        .map-section {
+            background-color: var(--dark-black);
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--gold);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.2);
+            position: relative;
+        }
+        
+        .map-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 25%),
+                radial-gradient(circle at 70% 70%, rgba(212, 175, 55, 0.07) 0%, transparent 30%);
+            z-index: 1;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            position: relative;
+            z-index: 2;
+            border-radius: 10px;
+        }
+        
+        .map-placeholder i {
+            font-size: 5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        
+        .map-placeholder h3 {
+            font-size: 2.2rem;
+            margin: 1rem 0;
+            color: var(--gold-neon);
+            font-style: italic;
+        }
+        
+        .map-placeholder p {
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-black);
+            text-align: center;
+            padding: 2.5rem;
+            border-top: 2px solid var(--gold);
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+        }
+        
+        footer .phone-footer {
+            display: block;
+            color: var(--gold-neon);
+            font-weight: 600;
+            margin-top: 8px;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 6.5rem;
+            }
+            
+            .hero p {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 5rem 2rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .product-img-container {
+                height: 280px;
+            }
+            
+            .tab-btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 5rem;
+            }
+            
+            .hero p {
+                font-size: 1.9rem;
+            }
+            
+            .search-container {
+                max-width: 100%;
+            }
+            
+            .search-container input {
+                padding: 14px 20px;
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.7rem;
+            }
+            
+            .category-name {
+                font-size: 2.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .product-img-container {
+                height: 250px;
+            }
+            
+            .category-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+                margin: 5px;
+            }
+            
+            .phone-number {
+                font-size: 2.3rem;
+                padding: 8px 20px;
+            }
+            
+            .call-button {
+                padding: 12px 35px;
+                font-size: 1.25rem;
+            }
+            
+            .map-container {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 3.8rem;
+                letter-spacing: 5px;
+            }
+            
+            .hero p {
+                font-size: 1.7rem;
+                margin: 2rem 0 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+            
+            .category-name {
+                font-size: 2.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-img-container {
+                height: 280px;
+            }
+            
+            .product-info {
+                padding: 1.5rem;
+            }
+            
+            .product-price {
+                font-size: 1.4rem;
+            }
+            
+            .tab-btn {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .category-tabs {
+                flex-direction: column;
+                border-radius: 15px;
+            }
+            
+            .phone-number {
+                font-size: 2rem;
+                display: block;
+                margin: 1.5rem auto;
+                width: 90%;
+            }
+            
+            .call-button {
+                display: block;
+                width: 90%;
+                margin: 1.5rem auto 0;
+                padding: 14px;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+            
+            footer {
+                padding: 2rem 1.5rem;
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .product-img {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        .category-content {
+            animation: slideIn 0.6s ease;
+        }
+        
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>FIVE STARS FURNITURES</h1>
+        <p>"Glamor in Décor"</p>
+        <div class="search-container">
+            <input type="search" id="searchInput" placeholder="Search furniture by name, price, or category...">
+        </div>
+    </section>
+    
+    <!-- Categories Section with Tabs -->
+    <section class="categories-section">
+        <h2 class="section-title">Our Collections</h2>
+        
+        <div class="tabs-container">
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="accent-chairs">Accent Chairs</button>
+                <button class="tab-btn" data-category="dining-sets">Dining Sets</button>
+                <button class="tab-btn" data-category="all">All Collections</button>
+            </div>
+        </div>
+        
+        <!-- Accent Chairs Category -->
+        <div id="accent-chairs" class="category-content active">
+            <div class="category-header">
+                <h3 class="category-name">Elegant Accent Chairs</h3>
+                <p class="category-description">Discover our exquisite collection of accent chairs that combine comfort, style, and luxury. Each piece is crafted to elevate your living spaces with sophistication and glamour.</p>
+            </div>
+            
+            <div class="products-grid" id="accent-chairs-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-name="luxury accent chair" data-price="22000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/tRW1dZd5/22-000ksh.jpg" alt="Luxury Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Luxury Accent Chair</h3>
+                        <div class="product-price">KES 22,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card" data-name="modern accent chair" data-price="20000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/2Sp2cBgS/20-000ksh.jpg" alt="Modern Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Modern Accent Chair</h3>
+                        <div class="product-price">KES 20,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card" data-name="classic accent chair" data-price="25000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/Zq4jZzbZ/25-000ksh.jpg" alt="Classic Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Classic Accent Chair</h3>
+                        <div class="product-price">KES 25,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card" data-name="premium accent chair" data-price="28000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/zXh9G51s/28-000ksh.jpg" alt="Premium Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Premium Accent Chair</h3>
+                        <div class="product-price">KES 28,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card" data-name="designer accent chair" data-price="25000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/jjM1FSz7/25-000ksh.jpg" alt="Designer Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Designer Accent Chair</h3>
+                        <div class="product-price">KES 25,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card" data-name="executive accent chair" data-price="28000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/KckW0F4H/28-000ksh.jpg" alt="Executive Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Executive Accent Chair</h3>
+                        <div class="product-price">KES 28,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card" data-name="contemporary accent chair" data-price="20000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/3rmBywk7/20-000ksh.jpg" alt="Contemporary Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Contemporary Accent Chair</h3>
+                        <div class="product-price">KES 20,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card" data-name="velvet accent chair" data-price="25000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/BnVD7WjD/25-000ksh.jpg" alt="Velvet Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Velvet Accent Chair</h3>
+                        <div class="product-price">KES 25,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 9 -->
+                <div class="product-card" data-name="lounge accent chair" data-price="28000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/pX0nyNYk/28-000ksh.jpg" alt="Lounge Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Lounge Accent Chair</h3>
+                        <div class="product-price">KES 28,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 10 -->
+                <div class="product-card" data-name="accent chair pair" data-price="25000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/Df6SYVDy/25-000ksh-each.jpg" alt="Accent Chair Pair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Set of 2 Chairs</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Accent Chair Pair</h3>
+                        <div class="product-price">KES 25,000 each</div>
+                    </div>
+                </div>
+                
+                <!-- Product 11 -->
+                <div class="product-card" data-name="matching chair set" data-price="25000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/Y9kSb8zz/25-000ksh-each.jpg" alt="Matching Chair Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>Set of 2 Chairs</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Matching Chair Set</h3>
+                        <div class="product-price">KES 25,000 each</div>
+                    </div>
+                </div>
+                
+                <!-- Product 12 -->
+                <div class="product-card" data-name="cozy chair pair" data-price="20000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/bNMNKqR8/20-000ksh-each.jpg" alt="Cozy Chair Pair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Set of 2 Chairs</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Cozy Chair Pair</h3>
+                        <div class="product-price">KES 20,000 each</div>
+                    </div>
+                </div>
+                
+                <!-- Product 13 -->
+                <div class="product-card" data-name="stylish accent chair" data-price="23000" data-category="accent-chairs">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/HkXHRXxh/23-000ksh.jpg" alt="Stylish Accent Chair" class="product-img">
+                        <div class="product-overlay">
+                            <p>Available Now</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Stylish Accent Chair</h3>
+                        <div class="product-price">KES 23,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dining Sets Category -->
+        <div id="dining-sets" class="category-content">
+            <div class="category-header">
+                <h3 class="category-name">Luxurious Dining Sets</h3>
+                <p class="category-description">Explore our premium dining sets designed for elegance and functionality. Perfect for intimate dinners or grand celebrations, each set combines exquisite craftsmanship with timeless design.</p>
+            </div>
+            
+            <div class="products-grid" id="dining-sets-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-name="luxury dining set 6 seater" data-price="75000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/J0R0pKMV/75-000ksh.jpg" alt="Luxury Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>6-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Luxury Dining Set</h3>
+                        <div class="product-price">KES 75,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card" data-name="modern dining set 4 seater" data-price="45000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/02Q2rzNG/45-000ksh.jpg" alt="Modern Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>4-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Modern Dining Set</h3>
+                        <div class="product-price">KES 45,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card" data-name="classic dining set 6 seater" data-price="75000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/0QnPyv1g/75-000ksh.jpg" alt="Classic Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>6-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Classic Dining Set</h3>
+                        <div class="product-price">KES 75,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card" data-name="premium dining set 8 seater" data-price="95000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/90z5XqBQ/95-000ksh.jpg" alt="Premium Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>8-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Premium Dining Set</h3>
+                        <div class="product-price">KES 95,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card" data-name="elegant dining set 6 seater" data-price="75000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/vZ5Rmy5h/75-000ksh.jpg" alt="Elegant Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>6-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Elegant Dining Set</h3>
+                        <div class="product-price">KES 75,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card" data-name="compact dining set 4 seater" data-price="50000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/FsJ8PvWW/50-000.jpg" alt="Compact Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>4-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Compact Dining Set</h3>
+                        <div class="product-price">KES 50,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card" data-name="deluxe dining set 6 seater" data-price="65000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/F1tWtfWg/65-000ksh.jpg" alt="Deluxe Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>6-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Deluxe Dining Set</h3>
+                        <div class="product-price">KES 65,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 - NEW -->
+                <div class="product-card" data-name="executive dining set 6 seater" data-price="65000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/SK0gJzms/65-000ksh.jpg" alt="Executive Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>6-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Executive Dining Set</h3>
+                        <div class="product-price">KES 65,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 9 - NEW -->
+                <div class="product-card" data-name="grand dining set 8 seater" data-price="85000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/XJLLHHdZ/85-000ksh.jpg" alt="Grand Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>8-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Grand Dining Set</h3>
+                        <div class="product-price">KES 85,000</div>
+                    </div>
+                </div>
+                
+                <!-- Product 10 - NEW -->
+                <div class="product-card" data-name="royal dining set 8 seater" data-price="85000" data-category="dining-sets">
+                    <div class="product-img-container">
+                        <img src="https://i.postimg.cc/sDqcNZQW/85-000ksh.jpg" alt="Royal Dining Set" class="product-img">
+                        <div class="product-overlay">
+                            <p>8-Seater Set</p>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Royal Dining Set</h3>
+                        <div class="product-price">KES 85,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- All Collections Category -->
+        <div id="all" class="category-content">
+            <div class="category-header">
+                <h3 class="category-name">Complete Collection</h3>
+                <p class="category-description">Browse our entire luxury furniture collection. From accent chairs to dining sets, discover pieces that transform your home into a sanctuary of elegance and comfort.</p>
+            </div>
+            
+            <div class="products-grid" id="all-grid">
+                <!-- All products will be dynamically populated here -->
+            </div>
+        </div>
+        
+        <div class="no-results" id="noResults">
+            <i class="fas fa-search"></i>
+            <p>No furniture matches your search. Try different keywords.</p>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-info">
+            <p>Experience luxury furniture excellence. Contact us today for inquiries, custom orders, or showroom visits.</p>
+            <a href="https://wa.me/254711672830?text=Hello%20Five%20Stars%20Furnitures,%20I%20am%20interested%20in%20your%20luxury%20furniture%20collection." class="phone-number">
+                <i class="fab fa-whatsapp"></i>0711672830
+            </a>
+            <a href="tel:+254711672830" class="call-button">Call Now</a>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2 class="section-title">Customer Reviews</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="customer-name">Elizabeth W.</div>
+                    <div class="rating">★★★★★</div>
+                </div>
+                <p class="review-text">The quality of craftsmanship exceeded my expectations. My accent chairs are not only beautiful but incredibly comfortable. Worth every shilling!</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="customer-name">Michael O.</div>
+                    <div class="rating">★★★★★</div>
+                </div>
+                <p class="review-text">Five Stars delivered my chairs ahead of schedule and the assembly team was professional. The chairs are masterpieces that transformed my living room.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="customer-name">Sarah K.</div>
+                    <div class="rating">★★★★★</div>
+                </div>
+                <p class="review-text">I was concerned about the price, but the quality and durability of their furniture justify the investment. My accent chairs have survived two moves and still look brand new.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="customer-name">David M.</div>
+                    <div class="rating">★★★☆☆</div>
+                </div>
+                <p class="review-text">The furniture quality is exceptional, but I wish they had more contemporary designs in their collection. The classic styles are beautiful but limited for modern homes.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="customer-name">Grace T.</div>
+                    <div class="rating">★★★☆☆</div>
+                </div>
+                <p class="review-text">Beautiful pieces but the showroom is a bit difficult to find. I recommend adding more clear directions to the Manyanja Road location on your website.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section class="map-section">
+        <h2 class="section-title">Our Showroom</h2>
+        <div class="map-container">
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>Manyanja Road, Nairobi</h3>
+                <p>Visit our luxurious showroom to experience our premium furniture collection in person. Our design consultants are ready to help you create the perfect space.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>Five Stars Furnitures – Glamor in Décor</p>
+        <span class="phone-footer">0711672830</span>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching functionality
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const categoryContents = document.querySelectorAll('.category-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    categoryContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Show corresponding category content
+                    const category = this.getAttribute('data-category');
+                    document.getElementById(category).classList.add('active');
+                    
+                    // Scroll to products section
+                    document.querySelector('.categories-section').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Clear search when switching tabs
+                    document.getElementById('searchInput').value = '';
+                    filterProducts('');
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const noResults = document.getElementById('noResults');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                filterProducts(searchTerm);
+            });
+            
+            function filterProducts(searchTerm) {
+                const activeCategory = document.querySelector('.tab-btn.active').getAttribute('data-category');
+                
+                // Get all product cards in the active category
+                let productCards;
+                if (activeCategory === 'all') {
+                    productCards = document.querySelectorAll('.product-card');
+                } else {
+                    productCards = document.querySelectorAll(`#${activeCategory} .product-card`);
+                }
+                
+                let visibleCount = 0;
+                
+                productCards.forEach(card => {
+                    const name = card.getAttribute('data-name').toLowerCase();
+                    const price = card.getAttribute('data-price');
+                    const category = card.getAttribute('data-category');
+                    
+                    // Check if search term matches name, price, or category
+                    const matchesName = name.includes(searchTerm);
+                    const matchesPrice = searchTerm && price.includes(searchTerm.replace(/\D/g, ''));
+                    const matchesCategory = searchTerm && category.includes(searchTerm);
+                    
+                    if (matchesName || matchesPrice || matchesCategory || searchTerm === '') {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Show/hide no results message
+                if (visibleCount === 0 && searchTerm !== '') {
+                    noResults.classList.add('show');
+                } else {
+                    noResults.classList.remove('show');
+                }
+                
+                // Populate "All Collections" tab dynamically
+                if (activeCategory === 'all') {
+                    populateAllCollections();
+                }
+            }
+            
+            // Populate "All Collections" tab
+            function populateAllCollections() {
+                const allGrid = document.getElementById('all-grid');
+                const accentChairsGrid = document.getElementById('accent-chairs-grid');
+                const diningSetsGrid = document.getElementById('dining-sets-grid');
+                
+                // Clear existing content
+                allGrid.innerHTML = '';
+                
+                // Clone and append all products
+                const accentChairsClone = accentChairsGrid.cloneNode(true);
+                const diningSetsClone = diningSetsGrid.cloneNode(true);
+                
+                // Remove IDs from cloned elements to avoid duplicates
+                accentChairsClone.querySelectorAll('*').forEach(el => {
+                    if (el.id) el.removeAttribute('id');
+                });
+                diningSetsClone.querySelectorAll('*').forEach(el => {
+                    if (el.id) el.removeAttribute('id');
+                });
+                
+                allGrid.appendChild(accentChairsClone);
+                allGrid.appendChild(diningSetsClone);
+            }
+            
+            // Initialize "All Collections" tab
+            populateAllCollections();
+            
+            // Smooth scroll animations
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe section titles and product cards
+            document.querySelectorAll('.section-title, .category-name, .product-card, .review-card, .tab-btn').forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(element);
+            });
+            
+            // Add subtle animation to search bar
+            searchInput.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.transition = 'transform 0.3s ease';
+            });
+            
+            searchInput.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+            
+            // Image loading optimization
+            const images = document.querySelectorAll('.product-img');
+            images.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+                img.style.opacity = '0';
+            });
+        });
+    </script>
+</body>
+</html>
+```
